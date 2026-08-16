@@ -13,7 +13,7 @@ const data = [
 
 export default function BarChartWidget({ settings }: WidgetComponentProps) {
   return (
-    <div className="w-full h-full pb-6">
+    <div className="absolute inset-x-0 bottom-4 top-0 px-4">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />

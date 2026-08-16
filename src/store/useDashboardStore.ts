@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { temporal } from 'zundo';
 import { persist } from 'zustand/middleware';
-import { Layout } from 'react-grid-layout';
+import { Layout, LayoutItem, ResponsiveLayouts } from 'react-grid-layout';
 
 export type WidgetType = 'line-chart' | 'bar-chart' | 'kpi-card' | 'data-table' | 'text-note';
 
@@ -18,20 +18,20 @@ export interface WidgetConfig {
 export interface DashboardState {
   widgets: Record<string, WidgetConfig>;
   layouts: {
-    lg: Layout[];
-    md: Layout[];
-    sm: Layout[];
-    xs: Layout[];
-    xxs: Layout[];
+    lg: LayoutItem[];
+    md: LayoutItem[];
+    sm: LayoutItem[];
+    xs: LayoutItem[];
+    xxs: LayoutItem[];
   };
   theme: 'light' | 'dark' | 'system';
   isEditing: boolean;
   
   // Actions
-  addWidget: (widget: Omit<WidgetConfig, 'id'>, layoutInfo?: Partial<Layout>) => void;
+  addWidget: (widget: Omit<WidgetConfig, 'id'>, layoutInfo?: Partial<LayoutItem>) => void;
   removeWidget: (id: string) => void;
   updateWidgetConfig: (id: string, config: Partial<WidgetConfig>) => void;
-  updateLayouts: (newLayouts: any) => void;
+  updateLayouts: (newLayouts: ResponsiveLayouts) => void;
   setTheme: (theme: 'light' | 'dark' | 'system') => void;
   toggleEditMode: () => void;
 }
@@ -115,8 +115,8 @@ export const useDashboardStore = create<DashboardState>()(
           }
         })),
 
-        updateLayouts: (newLayouts) => set(() => ({
-          layouts: newLayouts
+        updateLayouts: (newLayouts: ResponsiveLayouts) => set((state) => ({
+          layouts: { ...state.layouts, ...newLayouts } as DashboardState['layouts']
         })),
 
         setTheme: (theme) => set({ theme }),

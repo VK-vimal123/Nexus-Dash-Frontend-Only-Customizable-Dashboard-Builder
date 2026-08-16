@@ -1,5 +1,5 @@
 import React from 'react';
-import { Responsive, useContainerWidth } from 'react-grid-layout';
+import { Responsive, useContainerWidth, Layout, ResponsiveLayouts } from 'react-grid-layout';
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
 import { useDashboardStore } from '@/store/useDashboardStore';
@@ -9,9 +9,15 @@ export default function DashboardCanvas() {
   const { width, containerRef } = useContainerWidth();
   const { layouts, widgets, isEditing, updateLayouts } = useDashboardStore();
 
-  const handleLayoutChange = (currentLayout: Layout[], allLayouts: any) => {
+  const handleLayoutChange = (currentLayout: Layout, allLayouts: ResponsiveLayouts) => {
     if (isEditing) {
-      updateLayouts(allLayouts);
+      // Prevent infinite loops by checking if the layouts actually changed
+      const currentLayoutsStr = JSON.stringify(layouts);
+      const newLayoutsStr = JSON.stringify({ ...layouts, ...allLayouts });
+      
+      if (currentLayoutsStr !== newLayoutsStr) {
+        updateLayouts(allLayouts);
+      }
     }
   };
 
@@ -25,12 +31,10 @@ export default function DashboardCanvas() {
         cols={{ lg: 12, md: 10, sm: 6, xs: 4, xxs: 2 }}
         rowHeight={100}
         onLayoutChange={handleLayoutChange}
-        isDraggable={isEditing}
-        isResizable={isEditing}
-        draggableHandle=".drag-handle"
+        dragConfig={{ enabled: isEditing, handle: '.drag-handle' }}
+        resizeConfig={{ enabled: isEditing }}
         margin={[16, 16]}
         containerPadding={[0, 0]}
-        useCSSTransforms={true}
       >
         {layouts.lg.map((l) => {
           const widget = widgets[l.i];

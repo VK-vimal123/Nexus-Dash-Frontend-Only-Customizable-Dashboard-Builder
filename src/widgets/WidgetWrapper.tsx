@@ -70,8 +70,8 @@ export default function WidgetWrapper({ widget }: WidgetWrapperProps) {
         </CardTitle>
       </CardHeader>
       
-      <CardContent className="flex-1 p-4 pt-0 min-h-0 overflow-hidden">
-        <Suspense fallback={<div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm animate-pulse">Loading...</div>}>
+      <CardContent className="flex-1 p-4 pt-0 min-h-0 overflow-hidden relative">
+        <Suspense fallback={<div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-sm animate-pulse">Loading...</div>}>
           <WidgetComponent 
             id={widget.id} 
             title={widget.title} 
